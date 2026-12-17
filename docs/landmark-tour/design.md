@@ -127,7 +127,7 @@ The riskiest interactions are with the map's own route handling and with ways th
 
 ## Testing plan
 
-The repo has no test suite, so the feature is checked with the syntax checker and by playing it in a browser served from `Web/`.
+The feature is checked with the syntax checker, with unit tests, and by playing it in a browser served from `Web/`. The unit tests are in `tests/tour/` and run with `node --test` (see `tests/README.md`).
 
 - [ ] `Assets/Tools/check-js.sh` passes for every module
 - [ ] Each tour starts from the Tours menu and its route appears on the minimap and full map

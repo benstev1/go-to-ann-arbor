@@ -25,10 +25,10 @@ const KEEP_EVERY = 10;
 const PANEL_EVERY = 0.25;
 
 const FT = 3.28084, MILE = 1609.344;
-// a distance as the HUD gives them: feet to 1,000 ft, then miles
+// a distance as the HUD gives them: feet to the nearest 10 below 1,000 ft, then miles
 function distance(m) {
-  const ft = m * FT;
-  return ft < 1000 ? `${Math.max(10, Math.round(ft / 10) * 10)} ft` : `${(m / MILE).toFixed(1)} mi`;
+  const ft = Math.max(10, Math.round((m * FT) / 10) * 10);
+  return ft < 1000 ? `${ft} ft` : `${(m / MILE).toFixed(1)} mi`;
 }
 // 14:32, or 1:02:09 past an hour
 function clock(secs) {
@@ -302,3 +302,6 @@ export class TourPlay {
     this.on = null;
   }
 }
+
+// for the unit tests (tests/tour/): the formatting, the stops' lookup and the rules' numbers
+export { distance, clock, resolveTour, ARRIVE, HOLD, START_HOLD, CARD_SECS, JUMP, KEEP_EVERY, PANEL_EVERY };
